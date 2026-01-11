@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti, mi amor ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0a2a;
+            color: white;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+        }
+
+        /* Fondo de galaxia animado */
+        .galaxy {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 230, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(100, 220, 255, 0.2) 0%, transparent 50%);
+            z-index: -2;
+        }
+
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.1); }
+        }
+
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 1.2s ease, transform 1.2s ease;
+            z-index: 1;
+        }
+
+        .screen.active {
+            opacity: 1;
+            transform: scale(1);
+            z-index: 2;
+        }
+
+        .bear-container {
+            width: 200px;
+            height: 200px;
+            margin-bottom: 40px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .bear-gif {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 0 15px rgba(255, 182, 193, 0.5));
+        }
+
+        .message-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 30px 40px;
+            max-width: 600px;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 
+                0 0 30px rgba(138, 43, 226, 0.3),
+                inset 0 0 20px rgba(255, 255, 255, 0.05);
+            margin: 0 20px;
+        }
+
+        .message {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.2rem, 5vw, 3.2rem);
+            line-height: 1.3;
+            color: #ffd1dc;
+            text-shadow: 
+                0 0 10px rgba(255, 105, 180, 0.7),
+                0 0 20px rgba(255, 105, 180, 0.5);
+            margin: 0;
+        }
+
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0;
+            animation: floatUp 8s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .instruction {
+            position: fixed;
+            bottom: 25px;
+            text-align: center;
+            width: 100%;
+            font-size: clamp(0.9rem, 3vw, 1rem);
+            color: rgba(255, 255, 255, 0.7);
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+            border-radius: 20px;
+            padding: 12px 25px;
+            max-width: 350px;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            z-index: 10;
+        }
+
+        .counter {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 15px rgba(255, 105, 180, 0.3);
+            z-index: 10;
+        }
+
+        /* Responsive para móviles */
+        @media (max-width: 768px) {
+            .bear-container {
+                width: 180px;
+                height: 180px;
+                margin-bottom: 35px;
+            }
+
+            .message-box {
+                padding: 25px 30px;
+                margin: 0 15px;
+            }
+
+            .message {
+                font-size: 2rem;
+            }
+
+            .counter {
+                top: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+                font-size: 1.2rem;
+            }
+
+            .instruction {
+                bottom: 20px;
+                width: 90%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .bear-container {
+                width: 150px;
+                height: 150px;
+                margin-bottom: 30px;
+            }
+
+            .message-box {
+                padding: 20px 25px;
+                border-radius: 20px;
+            }
+
+            .message {
+                font-size: 1.7rem;
+            }
+
+            .counter {
+                top: 15px;
+                right: 15px;
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fondo de galaxia -->
+    <div class="galaxy"></div>
+    <div class="stars" id="stars"></div>
+
+    <!-- Contador -->
+    <div class="counter">
+        <span id="currentSlide">1</span>/<span id="totalSlides">7</span>
+    </div>
+
+    <!-- Contenedor de pantallas -->
+    <div id="screensContainer"></div>
+
+    <!-- Corazones flotantes -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- Instrucción -->
+    <div class="instruction">
+        💖 Toca en cualquier lugar para continuar 💖
+    </div>
+
+    <script>
+        // Datos con gifs de ositos y frases
+        const slides = [
+            {
+                text: "Eres la estrella que ilumina mi universo",
+                gif: "https://media.giphy.com/media/l41lUJ1YoXz62Kchu/giphy.gif"
+            },
+            {
+                text: "Cada momento a tu lado es un regalo",
+                gif: "https://media.giphy.com/media/3o7abKhOpu0NwenH3O/giphy.gif"
+            },
+            {
+                text: "Tu sonrisa es mi lugar favorito",
+                gif: "https://media.giphy.com/media/26tknCqiJrBQG6DrC/giphy.gif"
+            },
+            {
+                text: "Eres mi pensamiento favorito",
+                gif: "https://media.giphy.com/media/l41lUJ1YoXz62Kchu/giphy.gif"
+            },
+            {
+                text: "Contigo hasta el fin del universo",
+                gif: "https://media.giphy.com/media/3o7abKhOpu0NwenH3O/giphy.gif"
+            },
+            {
+                text: "Eres mi sueño hecho realidad",
+                gif: "https://media.giphy.com/media/26tknCqiJrBQG6DrC/giphy.gif"
+            },
+            {
+                text: "Te amo más que a las estrellas",
+                gif: "https://media.giphy.com/media/l41lUJ1YoXz62Kchu/giphy.gif"
+            }
+        ];
+
+        const screensContainer = document.getElementById('screensContainer');
+        const starsContainer = document.getElementById('stars');
+        const floatingHearts = document.getElementById('floatingHearts');
+        const currentSlideEl = document.getElementById('currentSlide');
+        const totalSlidesEl = document.getElementById('totalSlides');
+        let currentSlide = 0;
+        let isTransitioning = false;
+
+        // Crear estrellas para el fondo
+        function createStars() {
+            const starCount = 150;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                // Tamaño aleatorio
+                const size = Math.random() * 3 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                // Posición aleatoria
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                
+                // Duración de animación aleatoria
+                const duration = Math.random() * 3 + 2;
+                star.style.setProperty('--duration', `${duration}s`);
+                
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Crear corazones flotantes
+        function createFloatingHearts() {
+            // Limpiar corazones existentes
+            floatingHearts.innerHTML = '';
+            
+            const heartCount = 12;
+            
+            for (let i = 0; i < heartCount; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-heart';
+                    heart.innerHTML = '💖';
+                    
+                    // Tamaño aleatorio
+                    const size = Math.random() * 20 + 20;
+                    heart.style.fontSize = `${size}px`;
+                    
+                    // Posición inicial aleatoria
+                    heart.style.left = `${Math.random() * 100}%`;
+                    
+                    // Retraso y duración aleatorios
+                    const delay = Math.random() * 5;
+                    const duration = Math.random() * 3 + 5;
+                    heart.style.animationDelay = `${delay}s`;
+                    heart.style.animationDuration = `${duration}s`;
+                    
+                    floatingHearts.appendChild(heart);
+                }, i * 300);
+            }
+        }
+
+        // Crear todas las pantallas
+        function createScreens() {
+            slides.forEach((slide, index) => {
+                const screen = document.createElement('div');
+                screen.className = 'screen';
+                screen.id = `screen-${index}`;
+                
+                screen.innerHTML = `
+                    <div class="bear-container">
+                        <img src="${slide.gif}" alt="Osito de amor" class="bear-gif">
+                    </div>
+                    <div class="message-box">
+                        <p class="message">${slide.text}</p>
+                    </div>
+                `;
+                
+                screensContainer.appendChild(screen);
+            });
+        }
+
+        // Cambiar al siguiente slide
+        function nextSlide() {
+            if (isTransitioning) return;
+            
+            isTransitioning = true;
+            
+            // Ocultar pantalla actual
+            const currentScreen = document.getElementById(`screen-${currentSlide}`);
+            currentScreen.classList.remove('active');
+            
+            // Calcular siguiente slide
+            currentSlide = (currentSlide + 1) % slides.length;
+            
+            // Actualizar contador
+            currentSlideEl.textContent = currentSlide + 1;
+            
+            // Mostrar siguiente pantalla después de un breve retraso
+            setTimeout(() => {
+                const nextScreen = document.getElementById(`screen-${currentSlide}`);
+                nextScreen.classList.add('active');
+                isTransitioning = false;
+                
+                // Crear nuevos corazones flotantes
+                createFloatingHearts();
+            }, 600);
+        }
+
+        // Inicializar
+        function init() {
+            // Crear elementos
+            createStars();
+            createScreens();
+            createFloatingHearts();
+            
+            // Establecer contador total
+            totalSlidesEl.textContent = slides.length;
+            currentSlideEl.textContent = currentSlide + 1;
+            
+            // Mostrar primera pantalla
+            document.getElementById(`screen-0`).classList.add('active');
+            
+            // Configurar eventos
+            document.body.addEventListener('click', nextSlide);
+            document.body.addEventListener('touchstart', nextSlide);
+            
+            document.addEventListener('keydown', (e) => {
+                if (e.code === 'Space' || e.code === 'ArrowRight') {
+                    e.preventDefault();
+                    nextSlide();
+                }
+            });
+            
+            // Crear corazones periódicamente
+            setInterval(createFloatingHearts, 10000);
+        }
+
+        // Iniciar la aplicación
+        init();
+    </script>
+</body>
+</html>
